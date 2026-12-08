@@ -15,7 +15,14 @@ LINE = (
 )
 
 
+MAX_CHARS = 160
+
+
 def main() -> None:
+    if len(LINE) > MAX_CHARS:
+        raise SystemExit(
+            f"entry is {len(LINE)} chars, exceeds the {MAX_CHARS}-char limit"
+        )
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
